@@ -1,4 +1,4 @@
-package com.example.nova
+package com.example.nova.commands
 
 import android.util.Log
 
@@ -11,27 +11,22 @@ object CommandRouter {
 
         Log.d(
             "NOVA_ROUTER",
-            "RECEIVED COMMAND = $command"
+            "RECEIVED = $command"
         )
 
-        val cleaned =
+        val normalized =
             CommandNormalizer.normalize(command)
 
         Log.d(
             "NOVA_ROUTER",
-            "NORMALIZED = $cleaned"
+            "NORMALIZED = $normalized"
         )
 
-        if (cleaned.isBlank()) {
-            Log.d(
-                "NOVA_ROUTER",
-                "EMPTY COMMAND"
-            )
+        if (normalized.isBlank())
             return
-        }
 
         processCommand(
-            cleaned,
+            normalized,
             deps
         )
     }

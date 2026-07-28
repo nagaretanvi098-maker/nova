@@ -43,10 +43,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Nova">
         <receiver
-            android:name=".ReminderReceiver"
+            android:name=".services.ReminderReceiver"
             android:exported="false" />
         <receiver
-            android:name=".CallAnnouncementReceiver"
+            android:name=".services.CallAnnouncementReceiver"
             android:exported="false">
 
             <intent-filter>
@@ -55,7 +55,7 @@
 
         </receiver>
         <service
-            android:name=".NotificationListener"
+            android:name=".services.NotificationListener"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:exported="false">
             <intent-filter>
@@ -63,12 +63,12 @@
             </intent-filter>
         </service>
         <service
-            android:name=".OverlayService"
+            android:name=".services.OverlayService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="specialUse" />
         <service
-            android:name=".WakeWordService"
+            android:name=".services.WakeWordService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
         <activity

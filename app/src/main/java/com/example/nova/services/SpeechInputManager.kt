@@ -1,9 +1,10 @@
-package com.example.nova
+package com.example.nova.services
 
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognitionListener
-import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
 
@@ -84,7 +85,7 @@ object SpeechInputManager {
         onResult: (String) -> Unit
     ) {
 
-        android.os.Handler(android.os.Looper.getMainLooper())
+        Handler(Looper.getMainLooper())
             .postDelayed({
 
                 try {

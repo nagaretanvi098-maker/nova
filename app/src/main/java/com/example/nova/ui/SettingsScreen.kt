@@ -10,26 +10,24 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.nova.PermissionManager
+import com.example.nova.managers.PermissionManager
 import androidx.compose.material3.Switch
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import com.example.nova.MemoryStore
+import com.example.nova.storage.MemoryStore
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
-import com.example.nova.OverlayService
-import com.example.nova.SecurePrefs
-import com.example.nova.WakeWordService
+import com.example.nova.services.OverlayService
+import com.example.nova.storage.SecurePrefs
+import com.example.nova.services.WakeWordService
 import androidx.compose.runtime.*
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.shadow
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private val NovaPurple = Color(0xFF8B5CFF)

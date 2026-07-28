@@ -1,7 +1,8 @@
-package com.example.nova
+package com.example.nova.speech
 
 import android.content.Context
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import java.util.Locale
 
 object NovaTTS {
@@ -24,7 +25,7 @@ object NovaTTS {
         val engine = tts ?: return
 
         engine.setOnUtteranceProgressListener(
-            object : android.speech.tts.UtteranceProgressListener() {
+            object : UtteranceProgressListener() {
 
                 override fun onStart(utteranceId: String?) {}
 

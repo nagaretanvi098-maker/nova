@@ -1,14 +1,14 @@
-package com.example.nova
+package com.example.nova.managers
 
 import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.core.content.ContextCompat
-import android.content.pm.PackageManager
 
 object PermissionManager {
 
@@ -93,7 +93,7 @@ object PermissionManager {
     }
 
     fun openNotificationAccess(context: Context) {
-        val intent = Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+        val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(intent)
     }
@@ -149,7 +149,7 @@ object PermissionManager {
     ): Boolean {
 
         val enabledListeners =
-            android.provider.Settings.Secure.getString(
+            Settings.Secure.getString(
                 context.contentResolver,
                 "enabled_notification_listeners"
             )

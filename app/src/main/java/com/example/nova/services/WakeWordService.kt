@@ -1,5 +1,6 @@
-package com.example.nova
+package com.example.nova.services
 
+import android.R
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -17,7 +18,6 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
-
 
 class WakeWordService : Service() {
 
@@ -71,7 +71,7 @@ class WakeWordService : Service() {
             registerReceiver(
                 restartReceiver,
                 IntentFilter("com.example.nova.RESTART_WAKE"),
-                Context.RECEIVER_NOT_EXPORTED
+                RECEIVER_NOT_EXPORTED
             )
 
         } else {
@@ -400,10 +400,9 @@ class WakeWordService : Service() {
 
             getSystemService(
                 NotificationManager::class.java
+            ).createNotificationChannel(
+                channel
             )
-                .createNotificationChannel(
-                    channel
-                )
 
         }
 
@@ -419,7 +418,7 @@ class WakeWordService : Service() {
                     "Listening for Nova"
                 )
                 .setSmallIcon(
-                    android.R.drawable.ic_btn_speak_now
+                    R.drawable.ic_btn_speak_now
                 )
                 .build()
 

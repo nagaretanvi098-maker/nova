@@ -1,13 +1,9 @@
-package com.example.nova
+package com.example.nova.managers
 
 import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
-
-// =====================================================
-// WEB SEARCH
-// =====================================================
-
+import java.net.URLEncoder
 
 object SearchManager {
 
@@ -18,7 +14,7 @@ object SearchManager {
 
         val url =
             "https://www.google.com/search?q=" +
-                    java.net.URLEncoder.encode(
+                    URLEncoder.encode(
                         query,
                         "UTF-8"
                     )

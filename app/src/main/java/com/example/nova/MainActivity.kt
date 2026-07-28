@@ -10,6 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.example.nova.speech.NovaTTS
 import com.example.nova.ui.theme.NovaTheme
 import java.util.Locale
 

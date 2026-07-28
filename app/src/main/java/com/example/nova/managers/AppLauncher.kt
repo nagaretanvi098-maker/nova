@@ -1,4 +1,4 @@
-package com.example.nova
+package com.example.nova.managers
 
 import android.content.Context
 import android.content.Intent

@@ -1,13 +1,15 @@
-package com.example.nova
+package com.example.nova.services
 
+import android.R
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
+import com.example.nova.speech.NovaSpeechController
+import com.example.nova.storage.SecurePrefs
+import com.example.nova.speech.SpeechPriority
 
 class ReminderReceiver : BroadcastReceiver() {
 
@@ -43,7 +45,7 @@ class ReminderReceiver : BroadcastReceiver() {
                 .setContentTitle("Nova Reminder")
                 .setContentText(message)
                 .setSmallIcon(
-                    android.R.drawable.ic_dialog_info
+                    R.drawable.ic_dialog_info
                 )
                 .build()
 

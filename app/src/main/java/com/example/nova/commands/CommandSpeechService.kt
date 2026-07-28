@@ -1,11 +1,12 @@
-package com.example.nova
+package com.example.nova.commands
 
 import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
-import android.content.Intent
-
 
 object CommandSpeechService {
 
@@ -54,10 +55,10 @@ object CommandSpeechService {
 
         recognizer?.setRecognitionListener(
 
-            object : android.speech.RecognitionListener {
+            object : RecognitionListener {
 
 
-                override fun onResults(results: android.os.Bundle?) {
+                override fun onResults(results: Bundle?) {
 
 
                     val command =
@@ -99,7 +100,7 @@ object CommandSpeechService {
 
 
                 override fun onReadyForSpeech(
-                    params: android.os.Bundle?
+                    params: Bundle?
                 ) {}
 
                 override fun onBeginningOfSpeech() {}
@@ -115,12 +116,12 @@ object CommandSpeechService {
                 override fun onEndOfSpeech() {}
 
                 override fun onPartialResults(
-                    partialResults: android.os.Bundle?
+                    partialResults: Bundle?
                 ) {}
 
                 override fun onEvent(
                     eventType: Int,
-                    params: android.os.Bundle?
+                    params: Bundle?
                 ) {}
 
             }

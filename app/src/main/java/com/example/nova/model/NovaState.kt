@@ -1,4 +1,4 @@
-package com.example.nova
+package com.example.nova.model
 
 enum class NovaState {
     IDLE,

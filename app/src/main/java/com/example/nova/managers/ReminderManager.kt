@@ -1,10 +1,11 @@
-package com.example.nova
+package com.example.nova.managers
 
 import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import com.example.nova.services.ReminderReceiver
 import java.util.Calendar
 
 object ReminderManager {

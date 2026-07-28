@@ -1,11 +1,12 @@
-package com.example.nova
+package com.example.nova.services
 
 import android.app.KeyguardManager
-import android.content.Context
 import android.os.PowerManager
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
-import android.util.Log.d
+import android.util.Log
+import com.example.nova.speech.NovaTTS
+import com.example.nova.managers.ScreenStateManager
 
 class NotificationListener : NotificationListenerService() {
 
@@ -99,7 +100,7 @@ class NotificationListener : NotificationListenerService() {
             seenMessages.clear()
         }
 
-        d(
+        Log.d(
             "NOVA",
             "Speaking: $message"
         )
@@ -107,25 +108,25 @@ class NotificationListener : NotificationListenerService() {
         // Don't speak while user is using phone
         val powerManager =
             applicationContext.getSystemService(
-                Context.POWER_SERVICE
+                POWER_SERVICE
             ) as PowerManager
 
         val keyguardManager =
             applicationContext.getSystemService(
-                Context.KEYGUARD_SERVICE
+                KEYGUARD_SERVICE
             ) as KeyguardManager
 
-        d(
+        Log.d(
             "NOVA_SCREEN",
             "interactive=${powerManager.isInteractive}"
         )
 
-        d(
+        Log.d(
             "NOVA_SCREEN",
             "locked=${keyguardManager.isKeyguardLocked}"
         )
 
-        d(
+        Log.d(
             "NOVA_SCREEN",
             "shouldSpeak=${
                 ScreenStateManager.shouldSpeakNotifications(
@@ -149,7 +150,7 @@ class NotificationListener : NotificationListenerService() {
     override fun onListenerConnected() {
         super.onListenerConnected()
 
-        d(
+        Log.d(
             "NOVA",
             "Notification Listener CONNECTED"
         )

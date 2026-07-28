@@ -1,4 +1,4 @@
-package com.example.nova
+package com.example.nova.commands
 
 object CommandNormalizer {
 

@@ -1,4 +1,4 @@
-package com.example.nova
+package com.example.nova.speech
 
 import android.content.Context
 import java.util.concurrent.ConcurrentLinkedQueue

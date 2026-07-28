@@ -1,4 +1,4 @@
-package com.example.nova
+package com.example.nova.storage
 
 import android.content.Context
 import android.content.SharedPreferences

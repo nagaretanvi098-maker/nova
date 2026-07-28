@@ -5,10 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
-import android.os.Bundle
-import android.os.Looper
-import android.speech.RecognitionListener
-import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -25,12 +21,16 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.core.os.postDelayed
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.example.nova.*
 import android.os.Handler
+import com.example.nova.commands.CommandRouter
+import com.example.nova.commands.NovaDeps
+import com.example.nova.managers.AppLauncher
+import com.example.nova.managers.SearchManager
+import com.example.nova.services.SpeechInputManager
+import com.example.nova.speech.NovaSpeechController
+import com.example.nova.speech.SpeechPriority
+import com.example.nova.storage.MemoryStore
+import com.example.nova.storage.SecurePrefs
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
@@ -68,19 +68,43 @@ fun AssistantScreen(
 
     // ---------------- DEPS ----------------
     val deps = remember {
+
         NovaDeps(
+
             context = context,
+
             speak = speak,
+
             setStatus = { status = it },
+
             notes = notes,
+
             reminders = reminders,
+
             prefs = prefs,
-            getApps = { AppLauncher.getInstalledApps(context) },
-            openApp = { pkg -> AppLauncher.openApp(context, pkg) },
-            searchWeb = { SearchManager.searchWeb(context, it) },
-            getLastOpenedApp = { lastOpenedApp },
-            setLastOpenedApp = { lastOpenedApp = it }
+
+            getApps = {
+                AppLauncher.getInstalledApps(context)
+            },
+
+            openApp = { pkg ->
+                AppLauncher.openApp(context, pkg)
+            },
+
+            searchWeb = {
+                SearchManager.searchWeb(context, it)
+            },
+
+            getLastOpenedApp = {
+                lastOpenedApp
+            },
+
+            setLastOpenedApp = {
+                lastOpenedApp = it
+            }
+
         )
+
     }
 
     // ---------------- ORB ANIMATION ----------------

@@ -1,9 +1,9 @@
-package com.example.nova
+package com.example.nova.services
 
+import android.R
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
-import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
@@ -29,6 +29,17 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.compose.runtime.toMutableStateList
 import androidx.core.app.NotificationCompat
+import com.example.nova.MainActivity
+import com.example.nova.storage.MemoryStore
+import com.example.nova.speech.NovaSpeechController
+import com.example.nova.model.NovaState
+import com.example.nova.storage.SecurePrefs
+import com.example.nova.speech.SpeechPriority
+import com.example.nova.commands.CommandRouter
+import com.example.nova.commands.NovaDeps
+import com.example.nova.managers.AppLauncher
+import com.example.nova.managers.SearchManager
+import kotlin.math.abs
 
 class OverlayService : Service() {
 
@@ -153,7 +164,7 @@ class OverlayService : Service() {
             registerReceiver(
                 stateReceiver,
                 filter,
-                Context.RECEIVER_NOT_EXPORTED
+                RECEIVER_NOT_EXPORTED
             )
 
         } else {
@@ -343,8 +354,8 @@ class OverlayService : Service() {
                             event.rawY - touchY
 
                         if (
-                            kotlin.math.abs(dx) > 8 ||
-                            kotlin.math.abs(dy) > 8
+                            abs(dx) > 8 ||
+                            abs(dy) > 8
                         ) {
                             click = false
                         }
@@ -651,7 +662,7 @@ class OverlayService : Service() {
             NotificationCompat.Builder(this, channelId)
                 .setContentTitle("Nova")
                 .setContentText("Overlay running")
-                .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+                .setSmallIcon(R.drawable.ic_btn_speak_now)
                 .setOngoing(true)
                 .build()
 
